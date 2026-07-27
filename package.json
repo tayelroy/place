@@ -1,0 +1,10 @@
+{
+  "name": "place-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "pnpm --filter @place/backend test",
+    "build": "pnpm --filter @place/backend build",
+    "typecheck": "pnpm --filter @place/backend typecheck"
+  }
+}
