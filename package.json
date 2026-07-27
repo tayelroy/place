@@ -1,0 +1,18 @@
+{
+  "name": "place-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "$place - real-time multiplayer collaborative canvas on Robinhood Chain",
+  "workspaces": [
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "test": "npm run test --workspace=packages/settlement",
+    "build": "npm run build --workspace=packages/settlement",
+    "start:keeper": "npm run start:keeper --workspace=packages/settlement"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}
