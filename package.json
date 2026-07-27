@@ -1,11 +1,20 @@
 {
   "name": "place-monorepo",
+  "version": "0.1.0",
   "private": true,
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "backend",
+    "frontend"
   ],
   "scripts": {
     "test:contracts": "npm run test --workspace=packages/contracts",
-    "build:contracts": "npm run build --workspace=packages/contracts"
+    "build:contracts": "npm run build --workspace=packages/contracts",
+    "test:backend": "npm run test --workspace=backend",
+    "build:backend": "npm run build --workspace=backend",
+    "test:frontend": "npm run test --workspace=frontend",
+    "build:frontend": "npm run build --workspace=frontend",
+    "test:settlement": "npm run test --workspace=packages/settlement",
+    "test": "npm run test:contracts && npm run test:backend && npm run test:settlement && npm run test:frontend"
   }
 }

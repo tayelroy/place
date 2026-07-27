@@ -1,7 +1,11 @@
 node_modules/
+dist/
 packages/*/node_modules/
 packages/*/artifacts/
 packages/*/cache/
 packages/*/typechain-types/
+backend/dist/
+frontend/dist/
 .env
+*.log
 .DS_Store
