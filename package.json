@@ -1,0 +1,23 @@
+{
+  "name": "place-monorepo",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "apps/*",
+    "packages/*"
+  ],
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "bufferutil",
+      "esbuild",
+      "keccak",
+      "utf-8-validate",
+      "secp256k1"
+    ]
+  },
+  "scripts": {
+    "dev": "pnpm --filter place-frontend dev",
+    "build": "pnpm --filter place-frontend build",
+    "test": "pnpm --filter place-frontend test"
+  }
+}
