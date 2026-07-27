@@ -35,10 +35,17 @@ export class RealtimeService {
       this.ws.onmessage = (event) => {
         try {
           const data = JSON.parse(event.data);
-          if (data.type === 'PIXEL_DELTA') {
-            this.notifyPixel(data.payload as PixelData);
-          } else if (data.type === 'LEADERBOARD_UPDATE') {
-            this.notifyLeaderboard(data.payload as LeaderboardItem[]);
+          const msgType = String(data.type || data.event || '').toUpperCase();
+          if (msgType === 'PIXEL_DELTA' || msgType === 'PIXEL_UPDATE' || msgType === 'PLACE_PIXEL') {
+            const pixel = data.pixel || data.payload;
+            if (pixel) {
+              this.notifyPixel(pixel as PixelData);
+            }
+          } else if (msgType === 'LEADERBOARD_UPDATE') {
+            const items = data.items || data.payload;
+            if (items) {
+              this.notifyLeaderboard(items as LeaderboardItem[]);
+            }
           }
         } catch (e) {
           console.error('[WebSocket] Failed to parse message:', e);

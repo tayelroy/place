@@ -35,6 +35,7 @@ export const Canvas: React.FC<CanvasProps> = ({
 
   // Loaded template image cache
   const templateImgRef = useRef<HTMLImageElement | null>(null);
+  const dragStartScreenRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
 
   // Load template image when URL changes
   useEffect(() => {
@@ -234,6 +235,7 @@ export const Canvas: React.FC<CanvasProps> = ({
     if (e.button === 0 || e.button === 1) { // Left or Middle Click
       setIsDragging(true);
       setDragStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
+      dragStartScreenRef.current = { x: e.clientX, y: e.clientY };
     }
   };
 
@@ -254,7 +256,16 @@ export const Canvas: React.FC<CanvasProps> = ({
       setIsDragging(false);
     }
 
-    // Select pixel if mouse was not dragged far
+    // Suppress pixel selection if mouse drag distance >= 4px
+    const dragDist = Math.hypot(
+      e.clientX - dragStartScreenRef.current.x,
+      e.clientY - dragStartScreenRef.current.y
+    );
+    if (dragDist >= 4) {
+      return;
+    }
+
+    // Select pixel if mouse was not dragged
     const coord = screenToCanvasCoords(e.clientX, e.clientY);
     if (coord) {
       if (isEyedropperActive && onPickColor) {

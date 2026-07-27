@@ -85,17 +85,7 @@ export const PlacementBar: React.FC<PlacementBarProps> = ({
         timestamp,
       };
 
-      // Generate EIP-712 typed data hash
-      const typedHash = hashPixelPlacementTypedData(payload);
-      console.log('[EIP-712] Typed data message hashed:', typedHash);
-
-      // Simulate wallet signing delay
-      await new Promise((res) => setTimeout(res, 800));
-      setSigningStep('submitting');
-
-      // Simulate off-chain relayer queue submission
-      await new Promise((res) => setTimeout(res, 900));
-
+      // Zero-latency optimistic pixel placement: Paint immediately (0ms visual feedback)
       const newPixel: PixelData = {
         x: selectedPixel.x,
         y: selectedPixel.y,
@@ -107,6 +97,11 @@ export const PlacementBar: React.FC<PlacementBarProps> = ({
       };
 
       onPixelPlaced(newPixel);
+
+      // Async EIP-712 typed data hashing & relayer submission
+      const typedHash = hashPixelPlacementTypedData(payload);
+      console.log('[EIP-712] Typed data message hashed:', typedHash);
+
       setSigningStep('success');
 
       // Trigger Confetti Burst on placement success!
@@ -119,7 +114,7 @@ export const PlacementBar: React.FC<PlacementBarProps> = ({
 
       setTimeout(() => {
         setSigningStep('idle');
-      }, 2500);
+      }, 1500);
     } catch (err: any) {
       console.error('Failed to sign pixel placement:', err);
       setSigningStep('error');
