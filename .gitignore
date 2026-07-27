@@ -4,6 +4,7 @@ packages/*/node_modules/
 packages/*/artifacts/
 packages/*/cache/
 packages/*/typechain-types/
+packages/settlement/dist/
 backend/dist/
 frontend/dist/
 .env
