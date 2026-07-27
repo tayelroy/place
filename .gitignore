@@ -1,0 +1,7 @@
+node_modules/
+packages/*/node_modules/
+packages/*/artifacts/
+packages/*/cache/
+packages/*/typechain-types/
+.env
+.DS_Store

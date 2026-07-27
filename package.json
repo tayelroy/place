@@ -1,0 +1,11 @@
+{
+  "name": "place-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test:contracts": "npm run test --workspace=packages/contracts",
+    "build:contracts": "npm run build --workspace=packages/contracts"
+  }
+}
